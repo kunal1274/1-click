@@ -1,0 +1,147 @@
+.dash-root {
+  padding: 20px;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: #111827;
+}
+
+.dash-title {
+  margin-bottom: 12px;
+}
+
+.dash-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+.flow-canvas {
+  height: 420px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.card-tight {
+  padding: 8px;
+}
+
+.timeline {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.step-list, .log-viewer {
+  flex: 1;
+}
+
+.log-viewer pre {
+  max-height: 320px;
+  overflow: auto;
+  background: #111827;
+  color: #f3f4f6;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.log-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.input {
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  width: 100%;
+}
+.field-label {
+  min-width: 90px;
+}
+.btn.primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill.ok {
+  background: #ecfdf3;
+  color: #15803d;
+}
+.pill.warn {
+  background: #fef9c3;
+  color: #92400e;
+}
+.pill.err {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.success-text { color: #15803d; margin-top: 6px; }
+.error-text { color: #b91c1c; margin-top: 6px; }
+
+.btn {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.diag-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.diag-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn.active {
+  background: #e5e7eb;
+}
+
+.run-selector {
+  margin-bottom: 10px;
+}
+
+.meta-line {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.meta-column {
+  flex-direction: column;
+  align-items: flex-start;
+}

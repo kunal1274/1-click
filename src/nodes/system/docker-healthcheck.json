@@ -1,0 +1,14 @@
+{
+  "id": "DOCKER_HEALTH",
+  "label": "Verify Containers",
+  "category": "DOCKER",
+  "os": { "allow": ["ubuntu"] },
+  "execution": { "mode": "ssh" },
+  "requirements": {
+    "capabilities": ["CONTAINERS_RUNNING"]
+  },
+  "commands": [
+    { "cmd": "docker ps", "critical": true }
+  ],
+  "ui": { "autoRunOnSelect": false, "blocking": true }
+}

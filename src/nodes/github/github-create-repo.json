@@ -1,0 +1,24 @@
+{
+  "id": "GITHUB_CREATE_REPO",
+  "label": "Create GitHub Repository",
+  "category": "GITHUB",
+  "os": { "allow": ["ubuntu", "macos", "windows"] },
+  "execution": { "mode": "local" },
+  "commands": [
+    {
+      "cmd": ": \"${GH_TOKEN:?GH_TOKEN required}\"",
+      "critical": true
+    },
+    {
+      "cmd": "GH_REPO=${GH_REPO:-unified-deployment} && curl -s -H \"Authorization: token $GH_TOKEN\" -H \"Accept: application/vnd.github+json\" -d '{\"name\":\"'\"$GH_REPO\"'\",\"private\":true}' https://api.github.com/user/repos",
+      "critical": true
+    }
+  ],
+  "provides": {
+    "capabilities": ["GITHUB_REPO_CREATED"]
+  },
+  "ui": {
+    "autoRunOnSelect": false,
+    "blocking": true
+  }
+}

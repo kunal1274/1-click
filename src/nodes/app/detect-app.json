@@ -1,0 +1,23 @@
+{
+  "id": "DETECT_APP",
+  "label": "Detect Application Type",
+  "description": "Automatically detect the application type and framework",
+
+  "category": "APP",
+
+  "requirements": {
+    "capabilities": ["APP_UPLOADED"]
+  },
+
+  "commands": [
+    { "cmd": "find . -name \"package.json\" -o -name \"requirements.txt\" -o -name \"Dockerfile\" -o -name \"pom.xml\" -o -name \"Gemfile\" | head -10", "critical": false }
+  ],
+
+  "provides": {
+    "capabilities": ["APP_DETECTED"]
+  },
+
+  "ui": {
+    "blocking": false
+  }
+}

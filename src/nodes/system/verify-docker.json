@@ -1,0 +1,36 @@
+{
+  "id": "VERIFY_DOCKER",
+  "label": "Verify Docker",
+  "description": "Checks if Docker is installed and running",
+  "category": "VERIFY",
+  "icon": "check",
+
+  "os": {
+    "allow": ["ubuntu"],
+    "deny": ["macos", "windows"]
+  },
+
+  "requirements": {
+    "capabilities": ["DOCKER_INSTALLED"]
+  },
+
+  "provides": {
+    "capabilities": ["DOCKER_VERIFIED"]
+  },
+
+  "commands": [
+    {
+      "cmd": "docker --version",
+      "critical": true
+    }
+  ],
+
+  "verify": {
+    "cmd": "docker --version",
+    "successRegex": "Docker version"
+  },
+
+  "ui": {
+    "autoRunOnSelect": true
+  }
+}

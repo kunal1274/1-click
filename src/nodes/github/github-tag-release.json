@@ -1,0 +1,23 @@
+{
+  "id": "GITHUB_TAG_RELEASE",
+  "label": "Tag Release in GitHub",
+  "category": "GITHUB",
+  "os": { "allow": ["ubuntu", "macos", "windows"] },
+  "execution": { "mode": "local" },
+  "requirements": {
+    "capabilities": ["GITHUB_PUSHED"]
+  },
+  "commands": [
+    { "cmd": ": \"${GH_REPO:?GH_REPO required}\"", "critical": true },
+    { "cmd": ": \"${TAG_NAME:=v0.1.0}\"", "critical": false },
+    { "cmd": "git tag -a ${TAG_NAME} -m 'Release ${TAG_NAME}'", "critical": true },
+    { "cmd": "git push origin ${TAG_NAME}", "critical": true }
+  ],
+  "provides": {
+    "capabilities": ["GITHUB_TAGGED"]
+  },
+  "ui": {
+    "autoRunOnSelect": false,
+    "blocking": true
+  }
+}

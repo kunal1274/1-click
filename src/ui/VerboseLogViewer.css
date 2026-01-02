@@ -1,0 +1,110 @@
+.verbose-viewer {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+.verbose-viewer h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.verbose-log-list {
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.verbose-empty {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.verbose-log-item {
+  margin-bottom: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.verbose-log-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.verbose-timestamp {
+  color: #9ca3af;
+}
+
+.verbose-level {
+  font-weight: bold;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+.verbose-level.verbose-info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.verbose-level.verbose-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.verbose-level.verbose-error {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.verbose-node {
+  color: #6b7280;
+}
+
+.verbose-message {
+  flex: 1;
+}
+
+.verbose-eta {
+  color: #059669;
+  font-size: 10px;
+}
+
+.verbose-toggle {
+  margin-left: 8px;
+  padding: 2px 6px;
+  font-size: 10px;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.verbose-toggle:hover {
+  background: #d1d5db;
+}
+
+.verbose-details {
+  margin-top: 8px;
+  padding: 8px;
+  background: #111827;
+  color: #f3f4f6;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.verbose-details pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 11px;
+}

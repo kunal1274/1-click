@@ -1,0 +1,81 @@
+.flow-timeline {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+.flow-timeline h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.timeline-empty {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.timeline-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.timeline-item[data-status="RUNNING"] .timeline-icon {
+  color: #0ea5e9;
+}
+
+.timeline-item[data-status="SUCCESS"] .timeline-icon {
+  color: #10b981;
+}
+
+.timeline-item[data-status="FAILED"] .timeline-icon {
+  color: #ef4444;
+}
+
+.timeline-id {
+  flex: 1;
+  font-weight: 500;
+}
+
+.timeline-status {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.timeline-item[data-status="RUNNING"] .timeline-status {
+  color: #0ea5e9;
+}
+
+.timeline-item[data-status="SUCCESS"] .timeline-status {
+  color: #10b981;
+}
+
+.timeline-item[data-status="FAILED"] .timeline-status {
+  color: #ef4444;
+}
+
+.timeline-duration {
+  color: #6b7280;
+  font-size: 11px;
+}

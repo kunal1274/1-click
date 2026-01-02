@@ -1,0 +1,17 @@
+{
+  "id": "DOCKER_UP",
+  "label": "Run Containers",
+  "category": "DOCKER",
+  "os": { "allow": ["ubuntu"] },
+  "execution": { "mode": "ssh" },
+  "requirements": {
+    "capabilities": ["IMAGES_BUILT"]
+  },
+  "commands": [
+    { "cmd": "docker compose up -d", "critical": true }
+  ],
+  "provides": {
+    "capabilities": ["CONTAINERS_RUNNING"]
+  },
+  "ui": { "autoRunOnSelect": false, "blocking": true }
+}

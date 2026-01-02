@@ -1,0 +1,28 @@
+{
+  "id": "GITHUB_PUSH_CODE",
+  "label": "Push Code to GitHub",
+  "category": "GITHUB",
+  "os": { "allow": ["ubuntu", "macos", "windows"] },
+  "execution": { "mode": "local" },
+  "requirements": {
+    "capabilities": ["GITHUB_REPO_CREATED"]
+  },
+  "commands": [
+    { "cmd": ": \"${GH_TOKEN:?GH_TOKEN required}\"", "critical": true },
+    { "cmd": ": \"${GH_USER:?GH_USER required}\"", "critical": true },
+    { "cmd": ": \"${GH_REPO:?GH_REPO required}\"", "critical": true },
+    { "cmd": "git init", "critical": true },
+    { "cmd": "git add .", "critical": true },
+    { "cmd": "git commit -m 'Initial commit'", "critical": false },
+    { "cmd": "git remote remove origin || true", "critical": false },
+    { "cmd": "git remote add origin https://${GH_TOKEN}@github.com/${GH_USER}/${GH_REPO}.git", "critical": true },
+    { "cmd": "git push -u origin main || git push -u origin master", "critical": true }
+  ],
+  "provides": {
+    "capabilities": ["GITHUB_PUSHED"]
+  },
+  "ui": {
+    "autoRunOnSelect": false,
+    "blocking": true
+  }
+}

@@ -1,0 +1,23 @@
+.execution-badge {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+}
+
+.execution-badge-idle {
+  background-color: gray;
+}
+
+.execution-badge-running {
+  background-color: orange;
+}
+
+.execution-badge-success {
+  background-color: green;
+}
+
+.execution-badge-failed {
+  background-color: red;
+}

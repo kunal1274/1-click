@@ -1,0 +1,24 @@
+.flow-path-indicator {
+  padding: 10px 14px;
+  margin: 12px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-size: 14px;
+}
+
+.path-sim {
+  color: #6b7280;
+}
+
+.path-disabled {
+  color: #f59e0b;
+}
+
+.path-local {
+  color: #10b981;
+}
+
+.path-unknown {
+  color: #ef4444;
+}

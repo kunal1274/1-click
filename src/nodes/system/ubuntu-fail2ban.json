@@ -1,0 +1,57 @@
+{
+  "id": "UBUNTU_FAIL2BAN",
+  "label": "🛡️ Install & Configure Fail2Ban",
+  "description": "Protects against brute-force attacks on SSH and other services",
+  "category": "SECURITY",
+  "icon": "ban",
+
+  "os": {
+    "allow": ["ubuntu"],
+    "deny": ["macos", "windows"]
+  },
+
+  "requirements": {
+    "capabilities": ["SSH_HARDENED"]
+  },
+
+  "provides": {
+    "capabilities": ["FAIL2BAN_CONFIGURED"]
+  },
+
+  "commands": [
+    {
+      "cmd": "apt update && apt install -y fail2ban",
+      "critical": true
+    },
+    {
+      "cmd": "cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/bantime = 10m/bantime = 1h/' /etc/fail2ban/jail.local",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/findtime = 10m/findtime = 10m/' /etc/fail2ban/jail.local",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/maxretry = 5/maxretry = 3/' /etc/fail2ban/jail.local",
+      "critical": true
+    },
+    {
+      "cmd": "systemctl enable fail2ban && systemctl restart fail2ban",
+      "critical": true
+    }
+  ],
+
+  "verify": {
+    "cmd": "fail2ban-client status sshd",
+    "successRegex": "Status:"
+  },
+
+  "ui": {
+    "autoRunOnSelect": false,
+    "blocking": true
+  }
+}

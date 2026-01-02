@@ -1,0 +1,33 @@
+.download-logs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.download-logs button {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.download-logs button:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.download-logs button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.download-logs .log-count {
+  font-size: 12px;
+  color: #6b7280;
+  margin-left: 8px;
+}

@@ -1,0 +1,83 @@
+.log-panel {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.log-panel h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.log-panel .log-viewer {
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.log-panel .log-entry {
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 4px;
+}
+
+.log-panel .log-timestamp {
+  color: #9ca3af;
+}
+
+.log-panel .log-level-info {
+  color: #0ea5e9;
+  font-weight: bold;
+}
+
+.log-panel .log-level-warn {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+.log-panel .log-level-error {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.log-panel .log-node {
+  color: #6b7280;
+}
+
+.log-panel .log-message {
+  margin-left: 4px;
+}
+
+.log-panel .log-eta {
+  color: #6b7280;
+}
+
+.log-panel .log-details {
+  color: #4b5563;
+  margin-left: 20px;
+  white-space: pre-wrap;
+  margin-top: 4px;
+  background: #f9fafb;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.log-panel .log-toggle-btn {
+  margin-left: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.log-panel .log-toggle-btn:hover {
+  background: #d1d5db;
+}

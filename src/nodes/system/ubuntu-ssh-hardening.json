@@ -1,0 +1,53 @@
+{
+  "id": "UBUNTU_SSH_HARDENING",
+  "label": "🔒 SSH Hardening",
+  "description": "Disables root login, password auth, and sets SSH security defaults",
+  "category": "SECURITY",
+  "icon": "lock",
+
+  "os": {
+    "allow": ["ubuntu"],
+    "deny": ["macos", "windows"]
+  },
+
+  "requirements": {
+    "capabilities": ["FIREWALL_ENABLED"]
+  },
+
+  "provides": {
+    "capabilities": ["SSH_HARDENED"]
+  },
+
+  "commands": [
+    {
+      "cmd": "cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config",
+      "critical": true
+    },
+    {
+      "cmd": "sed -i 's/#PubkeyAuthentication yes/PubkeyAuthentication yes/' /etc/ssh/sshd_config",
+      "critical": true
+    },
+    {
+      "cmd": "systemctl restart sshd",
+      "critical": true
+    }
+  ],
+
+  "verify": {
+    "cmd": "sshd -T | grep 'permitrootlogin no' && sshd -T | grep 'passwordauthentication no'",
+    "successRegex": "permitrootlogin no"
+  },
+
+  "ui": {
+    "autoRunOnSelect": false,
+    "blocking": true
+  }
+}

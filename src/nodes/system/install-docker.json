@@ -1,0 +1,46 @@
+{
+  "id": "INSTALL_DOCKER",
+  "label": "Install Docker",
+  "description": "Installs Docker Engine on Ubuntu system",
+  "category": "SYSTEM",
+  "icon": "docker",
+
+  "os": {
+    "allow": ["ubuntu"],
+    "deny": ["macos", "windows"]
+  },
+
+  "execution": {
+    "mode": "LOCAL",
+    "runAs": "root"
+  },
+
+  "requirements": {
+    "capabilities": ["SYSTEM_UPDATED"]
+  },
+
+  "provides": {
+    "capabilities": ["DOCKER_INSTALLED"]
+  },
+
+  "commands": [
+    {
+      "cmd": "curl -fsSL https://get.docker.com | sh",
+      "critical": true
+    },
+    {
+      "cmd": "systemctl enable docker && systemctl start docker",
+      "critical": true
+    }
+  ],
+
+  "verify": {
+    "cmd": "docker --version",
+    "successRegex": "Docker version"
+  },
+
+  "ui": {
+    "autoRunOnSelect": true,
+    "blocking": true
+  }
+}

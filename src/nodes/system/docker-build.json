@@ -1,0 +1,17 @@
+{
+  "id": "DOCKER_BUILD",
+  "label": "Build Docker Images",
+  "category": "DOCKER",
+  "os": { "allow": ["ubuntu"] },
+  "execution": { "mode": "ssh" },
+  "requirements": {
+    "capabilities": ["COMPOSE_READY"]
+  },
+  "commands": [
+    { "cmd": "docker compose build", "critical": true }
+  ],
+  "provides": {
+    "capabilities": ["IMAGES_BUILT"]
+  },
+  "ui": { "autoRunOnSelect": false, "blocking": true }
+}

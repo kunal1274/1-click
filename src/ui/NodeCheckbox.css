@@ -1,0 +1,50 @@
+.node-checkbox {
+  padding: 12px 14px;
+  margin: 12px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.node-checkbox.enabled:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.node-checkbox.disabled {
+  opacity: 0.55;
+}
+
+.node-checkbox.status-success {
+  border-color: #22c55e;
+  background: #ecfdf3;
+  color: #0f172a;
+}
+
+.node-checkbox.status-running {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.node-checkbox.status-failed {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.node-checkbox input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.node-description {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 6px;
+}
+
+.node-warning {
+  color: #b91c1c;
+  margin-left: 4px;
+  font-weight: 500;
+}

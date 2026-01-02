@@ -1,0 +1,57 @@
+{
+  "id": "HARDEN_UFW",
+  "label": "Configure Firewall (UFW)",
+  "description": "Sets up UFW to allow SSH and configured ports only",
+  "category": "SECURITY",
+  "icon": "shield",
+
+  "os": {
+    "allow": ["ubuntu"],
+    "deny": ["macos", "windows"]
+  },
+
+  "requirements": {
+    "capabilities": ["SYSTEM_UPDATED"]
+  },
+
+  "provides": {
+    "capabilities": ["FIREWALL_CONFIGURED"]
+  },
+
+  "commands": [
+    {
+      "cmd": "ufw --force reset",
+      "critical": true
+    },
+    {
+      "cmd": "ufw default deny incoming",
+      "critical": true
+    },
+    {
+      "cmd": "ufw default allow outgoing",
+      "critical": true
+    },
+    {
+      "cmd": "ufw allow ssh",
+      "critical": true
+    },
+    {
+      "cmd": "ufw allow 14000:14300/tcp",
+      "critical": true
+    },
+    {
+      "cmd": "ufw --force enable",
+      "critical": true
+    }
+  ],
+
+  "verify": {
+    "cmd": "ufw status verbose",
+    "successRegex": "Status: active"
+  },
+
+  "ui": {
+    "autoRunOnSelect": true,
+    "blocking": true
+  }
+}

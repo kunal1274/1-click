@@ -1,0 +1,17 @@
+{
+  "id": "UPLOAD_APP",
+  "label": "Upload Application",
+  "description": "Upload your application files to the server",
+
+  "category": "APP",
+
+  "commands": [],
+
+  "provides": {
+    "capabilities": ["APP_UPLOADED"]
+  },
+
+  "ui": {
+    "blocking": false
+  }
+}

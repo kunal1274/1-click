@@ -1,0 +1,17 @@
+{
+  "id": "UPDATE_SYSTEM",
+  "label": "Update System",
+  "description": "Update system packages to latest versions",
+  "category": "SYSTEM",
+  "commands": [
+    { "cmd": "apt update", "critical": true },
+    { "cmd": "apt upgrade -y", "critical": true }
+  ],
+  "provides": {
+    "capabilities": ["SYSTEM_UPDATED"]
+  },
+  "ui": {
+    "autoRunOnSelect": true,
+    "blocking": true
+  }
+}

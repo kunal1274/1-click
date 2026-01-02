@@ -1,0 +1,24 @@
+{
+  "id": "DEPLOY_DOCKER",
+  "label": "Deploy with Docker",
+  "description": "Build and deploy the application using Docker",
+
+  "category": "DEPLOY",
+
+  "requirements": {
+    "capabilities": ["DOCKER_VERIFIED", "APP_DETECTED"]
+  },
+
+  "commands": [
+    { "cmd": "docker build -t myapp .", "critical": true },
+    { "cmd": "docker run -d -p 80:80 --name myapp-container myapp", "critical": true }
+  ],
+
+  "provides": {
+    "capabilities": ["APP_DEPLOYED"]
+  },
+
+  "ui": {
+    "blocking": true
+  }
+}
